@@ -30,7 +30,7 @@ npm run dev
 
 1. Baixar o codigo:
 ```bash
-git clone <URL_DO_REPO_DO_TEMPLATE>
+git clone git@github.com:reginaldoroge/TemplateDokploy.git
 cd <PASTA_DO_PROJETO>
 ```
 
@@ -47,7 +47,7 @@ git init
 git add -A
 git commit -m "Inicial"
 git branch -M main
-git remote add origin <URL_DO_SEU_REPO>
+git remote add origin git@github.com:SEU_USUARIO/SEU_REPO.git
 git push -u origin main
 ```
 
@@ -121,6 +121,12 @@ npm run prod:docker:down
 ## Deploy no Dokploy (repo privado)
 
 Veja o **Quickstart (Leigo)** acima.
+
+## Cuidado (para subir varios projetos)
+
+- Em producao (Dokploy), evite `ports:` no `docker-compose.yml` para nao dar conflito de porta no host. Use `expose:` e configure o dominio/porta na UI do Dokploy.
+- Nao use `container_name:` no Compose. Deixe o Compose gerar nomes com prefixo do projeto (ex.: `meuapp-frontend-1`). Isso evita conflito entre apps.
+- Evite volumes nomeados com nomes fixos se voce nao quer compartilhar dados entre projetos.
 
 ## Troubleshooting
 
