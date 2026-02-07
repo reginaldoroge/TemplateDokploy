@@ -1,0 +1,38 @@
+# Dokploy - Exemplo Completo (Producao)
+#
+# Observacoes importantes:
+# 1) Variaveis do BACKEND (Express) sao lidas em runtime (process.env.*).
+# 2) Variaveis do FRONTEND (Vite) com prefixo VITE_ sao lidas no build e ficam embutidas no bundle.
+#    Se voce mudar VITE_* no Dokploy, precisa rebuild/redeploy para refletir no frontend.
+#
+# Para este template (deploy unico), manter a API no mesmo dominio e recomendado:
+# - Frontend em /
+# - API em /api
+
+APP_NAME=fullstack-template
+NODE_ENV=production
+PORT=3000
+SERVE_FRONTEND=true
+
+# CORS:
+# - Se vazio, o backend permite qualquer origin (bom para dev; em prod e melhor restringir)
+# - Use lista separada por virgula
+ALLOWED_ORIGINS=https://app.seudominio.com
+
+# Logs / app config
+LOG_LEVEL=info
+
+# Auth (se seu projeto usar JWT)
+JWT_SECRET=coloque-uma-chave-grande-e-aleatoria-aqui
+
+# Banco (se seu projeto usar banco)
+DATABASE_URL=postgres://USER:PASSWORD@HOST:5432/DBNAME
+
+# Frontend (Vite) - build time
+VITE_APP_NAME=fullstack-template
+VITE_API_URL=/api
+
+# Nao usar no Dokploy (somente dev local)
+# BACKEND_HOST_PORT=3000
+# FRONTEND_HOST_PORT=5179
+

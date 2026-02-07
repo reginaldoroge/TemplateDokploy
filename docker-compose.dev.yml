@@ -1,0 +1,40 @@
+services:
+  backend:
+    image: node:24-alpine
+    working_dir: /app/backend
+    command: sh -lc "npm install && npm run dev"
+    environment:
+      APP_NAME: ${APP_NAME:-fullstack-template}
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 3000
+      SERVE_FRONTEND: "false"
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      LOG_LEVEL: ${LOG_LEVEL:-debug}
+      JWT_SECRET: ${JWT_SECRET:-change-me}
+      DATABASE_URL: ${DATABASE_URL:-}
+    volumes:
+      - ./backend:/app/backend
+      - backend_node_modules:/app/backend/node_modules
+    ports:
+      - "${BACKEND_HOST_PORT:-3000}:3000"
+
+  frontend:
+    image: node:24-alpine
+    working_dir: /app/frontend
+    command: sh -lc "npm install && npm run dev -- --host 0.0.0.0 --port 5179 --strictPort"
+    environment:
+      # Dentro do container, "backend" e o hostname do service.
+      VITE_API_PROXY_TARGET: http://backend:3000
+      VITE_APP_NAME: ${VITE_APP_NAME:-fullstack-template}
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./frontend:/app/frontend
+      - frontend_node_modules:/app/frontend/node_modules
+    ports:
+      - "${FRONTEND_HOST_PORT:-5179}:5179"
+    depends_on:
+      - backend
+
+volumes:
+  backend_node_modules:
+  frontend_node_modules:
